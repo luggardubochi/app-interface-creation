@@ -1,0 +1,124 @@
+import { generateText } from "ai"
+import { NextResponse } from "next/server"
+import {
+  CAREER_ASPIRATIONS,
+  CAREER_INTERESTS,
+  CAREER_SUBJECTS,
+  LEARNING_TOPICS,
+  QUIZ_BANK,
+  type CareerAspirationId,
+  type CareerInterestId,
+  type TopicId,
+} from "@/lib/learnbridge-content"
+
+const MODEL = "google/gemini-3.8-flash"
+const allowedTopicIds = new Set(LEARNING_TOPICS.map((topic) => topic.id))
+const allowedSubjects = new Set<string>(CAREER_SUBJECTS)
+const allowedInterests = new Set<string>(CAREER_INTERESTS.map((interest) => interest.id))
+const allowedAspirations = new Set<string>(CAREER_ASPIRATIONS.map((aspiration) => aspiration.id))
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+}
+
+function isAllowedStringArray(value: unknown, allowed: Set<string>, maximum: number): value is string[] {
+  return Array.isArray(value) && value.length > 0 && value.length <= maximum && value.every((item) => typeof item === "string" && allowed.has(item))
+}
+
+function makeLearningPrompt(topicId: TopicId, answers: number[]) {
+  const questions = QUIZ_BANK[topicId]
+  const topicTitle = LEARNING_TOPICS.find((topic) => topic.id === topicId)?.title ?? "Mathematics"
+  const correctCount = answers.reduce((total, answer, index) => total + (answer === questions[index].answerIndex ? 1 : 0), 0)
+  const missed = questions
+    .map((question, index) => ({ question, answer: answers[index], index }))
+    .filter(({ question, answer }) => question.answerIndex !== answer)
+
+  return {
+    correctCount,
+    prompt: [
+      `A JSS learner completed a five-question ${topicTitle} check. The verified score is ${correctCount} out of ${questions.length}; do not change it.`,
+      missed.length
+        ? `For any missed questions, use only these checked explanations:\n${missed.map(({ question, index }) => `${index + 1}. ${question.prompt} Correct explanation: ${question.explanation}`).join("\n")}`
+        : "All five answers were correct. Do not invent a weak area.",
+      "Write a short, warm revision plan in simple English. Celebrate effort without judging ability. Give two small next steps, explain a missed idea only when provided above, and end with one similar practice question without its answer. Do not claim the learner has mastered or failed a topic. Do not ask for personal details.",
+    ].join("\n\n"),
+  }
+}
+
+export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0)
+  if (contentLength > 8_192) {
+    return NextResponse.json({ error: "This request is too large." }, { status: 413 })
+  }
+
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Please try again with a valid request." }, { status: 400 })
+  }
+
+  if (!isRecord(body) || typeof body.kind !== "string") {
+    return NextResponse.json({ error: "Choose a learning or career activity." }, { status: 400 })
+  }
+
+  if (body.kind === "learning") {
+    if (
+      typeof body.topicId !== "string" ||
+      !allowedTopicIds.has(body.topicId as TopicId) ||
+      !Array.isArray(body.answers) ||
+      body.answers.length !== 5 ||
+      !body.answers.every((answer) => Number.isInteger(answer) && answer >= 0 && answer <= 3)
+    ) {
+      return NextResponse.json({ error: "The learning check could not be verified." }, { status: 400 })
+    }
+
+    const { correctCount, prompt } = makeLearningPrompt(body.topicId as TopicId, body.answers as number[])
+
+    try {
+      const result = await generateText({
+        model: MODEL,
+        system: "You are LearnBridge Learning Assistant, a patient study helper for secondary school students in Nigeria. Use clear, age-appropriate language, short paragraphs, and encouraging feedback. A quiz is practice, not a grade or a measure of a learner's ability. Never invent scores, checked answers, curriculum facts, or a student's strengths. If a detail is uncertain, say so and suggest asking a teacher. Do not request personal information.",
+        prompt,
+        maxOutputTokens: 360,
+        temperature: 0.35,
+        timeout: { totalMs: 20_000 },
+      })
+      return NextResponse.json({ text: result.text, score: correctCount })
+    } catch (error) {
+      console.error("[LearnBridge] Learning guide request failed", error)
+      return NextResponse.json({ error: "The learning guide is temporarily unavailable." }, { status: 503 })
+    }
+  }
+
+  if (body.kind === "career") {
+    if (
+      !isAllowedStringArray(body.subjects, allowedSubjects, CAREER_SUBJECTS.length) ||
+      !isAllowedStringArray(body.interests, allowedInterests, CAREER_INTERESTS.length) ||
+      !isAllowedStringArray(body.aspirations, allowedAspirations, CAREER_ASPIRATIONS.length)
+    ) {
+      return NextResponse.json({ error: "Choose at least one option in each career section." }, { status: 400 })
+    }
+
+    const subjectLabels = body.subjects as string[]
+    const interestLabels = CAREER_INTERESTS.filter((item) => (body.interests as string[]).includes(item.id)).map((item) => item.label)
+    const aspirationLabels = CAREER_ASPIRATIONS.filter((item) => (body.aspirations as string[]).includes(item.id)).map((item) => item.label)
+
+    try {
+      const result = await generateText({
+        model: MODEL,
+        system: "You are LearnBridge CareerGuide, a supportive career exploration helper for secondary school students in Nigeria. Use simple, respectful language and avoid stereotypes, certainty, rankings, or high-stakes advice. Offer several possibilities, not a single destiny. Connect every suggestion to the learner's chosen interests, and mention typical subjects, useful skills, and more than one kind of education or training route when relevant. Do not invent current admission requirements, fees, guaranteed outcomes, or professional licensing details. Tell the learner to verify changing requirements with the school, a trusted adult, and the relevant institution. Never ask for personal information.",
+        prompt: `The learner selected these school subjects: ${subjectLabels.join(", ")}. They enjoy: ${interestLabels.join(", ")}. They hope to: ${aspirationLabels.join(", ")}.\n\nSuggest three varied career possibilities. For each, briefly state why it could connect to these answers, one or two subjects or skills to explore, and a possible next learning step. Use a short numbered list and everyday language. Finish by saying that the ideas are possibilities to explore with a teacher, parent, or counsellor, not a test result or a final decision. Do not state exact admissions rules.`,
+        maxOutputTokens: 430,
+        temperature: 0.4,
+        timeout: { totalMs: 20_000 },
+      })
+      return NextResponse.json({ text: result.text })
+    } catch (error) {
+      console.error("[LearnBridge] Career guide request failed", error)
+      return NextResponse.json({ error: "The career reflection is temporarily unavailable." }, { status: 503 })
+    }
+  }
+
+  return NextResponse.json({ error: "Choose a learning or career activity." }, { status: 400 })
+}
