@@ -14,9 +14,10 @@ import { Button } from "@/components/ui/button"
 type DashboardViewProps = {
   onStartLearning: () => void
   onExploreCareers: () => void
+  onExploreSyllabus: () => void
 }
 
-export function DashboardView({ onStartLearning, onExploreCareers }: DashboardViewProps) {
+export function DashboardView({ onStartLearning, onExploreCareers, onExploreSyllabus }: DashboardViewProps) {
   return (
     <div className="lb-page lb-dashboard">
       <header className="lb-page-heading">
@@ -100,6 +101,18 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
         </div>
       </section>
 
+      <section className="lb-personalized-card" aria-labelledby="personalized-learning-title">
+        <span className="lb-personalized-icon"><BookOpen aria-hidden="true" /></span>
+        <div className="lb-personalized-copy">
+          <p className="lb-eyebrow">PERSONALIZED LEARNING</p>
+          <h2 id="personalized-learning-title">Bring your school syllabus.</h2>
+          <p>Upload a curriculum to make revision notes and practice questions from the topics your class is studying.</p>
+        </div>
+        <Button type="button" variant="outline" className="lb-path-button" onClick={onExploreSyllabus}>
+          Add syllabus <ArrowRight data-icon="inline-end" aria-hidden="true" />
+        </Button>
+      </section>
+
       <section className="lb-lower-grid" aria-label="About your learning space">
         <article className="lb-week-card">
           <div className="lb-week-heading">
@@ -110,7 +123,7 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
             <span className="lb-week-mark"><Check aria-hidden="true" /></span>
           </div>
           <p>Try one topic, notice what feels clear, and ask for help wherever you get stuck. You do not need to know everything today.</p>
-          <div className="lb-demo-status"><span className="lb-demo-status-dot" /> Practice and reflection <span>·</span> Your choices are not saved</div>
+          <div className="lb-demo-status"><span className="lb-demo-status-dot" /> Practice and reflection <span>·</span> Save plans with an account</div>
         </article>
         <aside className="lb-support-card">
           <div className="lb-support-icon"><Sparkles aria-hidden="true" /></div>

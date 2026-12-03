@@ -1,6 +1,8 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   ArrowLeft,
   ArrowRight,
@@ -31,17 +33,27 @@ import {
 type CareerCoachResponse = { text?: string; error?: string }
 type Step = 0 | 1 | 2 | 3 | 4
 
-export function CareerView() {
-  const [step, setStep] = useState<Step>(0)
-  const [level, setLevel] = useState<LearningLevel | null>(null)
-  const [subjects, setSubjects] = useState<string[]>([])
-  const [interests, setInterests] = useState<CareerInterestId[]>([])
-  const [aspirations, setAspirations] = useState<CareerAspirationId[]>([])
+type CareerViewProps = {
+  isAuthenticated: boolean
+  savedCareerPlan: import("@/lib/learnbridge-types").SavedCareerPlan | null
+}
+
+export function CareerView({ isAuthenticated, savedCareerPlan }: CareerViewProps) {
+  const router = useRouter()
+  const [step, setStep] = useState<Step>(savedCareerPlan ? 4 : 0)
+  const [level, setLevel] = useState<LearningLevel | null>(savedCareerPlan?.level ?? null)
+  const [subjects, setSubjects] = useState<string[]>(savedCareerPlan?.subjects ?? [])
+  const [interests, setInterests] = useState<CareerInterestId[]>(savedCareerPlan?.interests ?? [])
+  const [aspirations, setAspirations] = useState<CareerAspirationId[]>(savedCareerPlan?.aspirations ?? [])
   const [validationMessage, setValidationMessage] = useState("")
-  const [reflection, setReflection] = useState("")
+  const [reflection, setReflection] = useState(savedCareerPlan?.reflection ?? "")
   const [loading, setLoading] = useState(false)
   const [aiUnavailable, setAiUnavailable] = useState(false)
-  const [completedActions, setCompletedActions] = useState<string[]>([])
+  const [completedActions, setCompletedActions] = useState<string[]>(savedCareerPlan?.completedActions ?? [])
+  const [hasSavedPlan, setHasSavedPlan] = useState(Boolean(savedCareerPlan))
+  const [savingPlan, setSavingPlan] = useState(false)
+  const [saveMessage, setSaveMessage] = useState("")
+  const [saveError, setSaveError] = useState("")
 
   const guidancePlan = level ? getCareerGuidancePlan(level) : null
   const suggestions = useMemo(
@@ -92,6 +104,9 @@ export function CareerView() {
     setReflection("")
     setAiUnavailable(false)
     setCompletedActions([])
+    setHasSavedPlan(false)
+    setSaveMessage("")
+    setSaveError("")
   }
 
   async function createCareerReflection() {
@@ -112,6 +127,29 @@ export function CareerView() {
       setReflection("")
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function saveCareerPlan() {
+    if (!level || !isAuthenticated) return
+    setSavingPlan(true)
+    setSaveError("")
+    setSaveMessage("")
+    try {
+      const response = await fetch("/api/learnbridge/career-plan", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ level, subjects, interests, aspirations, completedActions, reflection }),
+      })
+      const data = (await response.json()) as { error?: string }
+      if (!response.ok) throw new Error(data.error ?? "Your career plan could not be saved.")
+      setHasSavedPlan(true)
+      setSaveMessage("Your career plan and next steps are saved to your account.")
+      router.refresh()
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "Your career plan could not be saved.")
+    } finally {
+      setSavingPlan(false)
     }
   }
 
@@ -308,9 +346,12 @@ export function CareerView() {
                         type="button"
                         className={`lb-career-action${completed ? " is-complete" : ""}`}
                         aria-pressed={completed}
-                        onClick={() => setCompletedActions((current) => completed
-                          ? current.filter((item) => item !== action.id)
-                          : [...current, action.id])}
+                        onClick={() => {
+                          setCompletedActions((current) => completed
+                            ? current.filter((item) => item !== action.id)
+                            : [...current, action.id])
+                          setSaveMessage("")
+                        }}
                       >
                         <span className="lb-career-action-check">{completed && <Check aria-hidden="true" />}</span>
                         <span className="lb-career-action-copy"><strong>{action.title}</strong><small>{action.description}</small></span>
@@ -320,9 +361,29 @@ export function CareerView() {
                 })}
               </ol>
               <p className="lb-career-plan-note">{guidancePlan.subjectNote}</p>
-              <p className="lb-career-plan-progress" aria-live="polite">{completedActions.length} of {guidancePlan.actions.length} next steps marked done in this visit.</p>
+              <p className="lb-career-plan-progress" aria-live="polite">{completedActions.length} of {guidancePlan.actions.length} next steps marked done. Save your plan after making changes.</p>
             </section>
           )}
+
+          <section className="lb-career-save-panel" aria-labelledby="career-save-title">
+            <div>
+              <p className="lb-eyebrow">KEEP YOUR PROGRESS</p>
+              <h2 id="career-save-title">Save your career plan</h2>
+              <p>{isAuthenticated ? "Your choices, reflection and completed next steps can be here when you return." : "Create an account before starting your plan so you can save your choices and next steps."}</p>
+            </div>
+            {isAuthenticated ? (
+              <Button type="button" onClick={saveCareerPlan} disabled={savingPlan || loading}>
+                {savingPlan ? "Saving plan" : hasSavedPlan ? "Update saved plan" : "Save my plan"}
+              </Button>
+            ) : (
+              <div className="lb-career-save-links">
+                <Link className="lb-account-action-link" href="/sign-up">Create an account to save</Link>
+                <Link className="lb-inline-link" href="/sign-in">Already have an account?</Link>
+              </div>
+            )}
+            {saveMessage && <p className="lb-form-status" role="status">{saveMessage}</p>}
+            {saveError && <p className="lb-validation-message" role="alert">{saveError}</p>}
+          </section>
 
           <section className="lb-career-pathway" aria-labelledby="pathway-title">
             <div className="lb-pathway-heading">
@@ -353,7 +414,7 @@ export function CareerView() {
               </Button>
             )}
           </section>
-          <p className="lb-career-disclaimer"><BriefcaseBusiness aria-hidden="true" /> Career ideas are possibilities, not predictions or decisions. Try the plan, then talk it through with a trusted adult. Your checklist is for this visit and is not saved.</p>
+          <p className="lb-career-disclaimer"><BriefcaseBusiness aria-hidden="true" /> Career ideas are possibilities, not predictions or decisions. Talk them through with a trusted adult. Save this plan to your student account to return to it later.</p>
         </>
       )}
     </div>

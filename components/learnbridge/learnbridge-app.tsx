@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import {
   BookOpenCheck,
+  BookOpenText,
   BriefcaseBusiness,
   ChevronRight,
   Compass,
@@ -15,17 +17,26 @@ import { Button } from "@/components/ui/button"
 import { CareerView } from "@/components/learnbridge/career-view"
 import { DashboardView } from "@/components/learnbridge/dashboard-view"
 import { LearningView } from "@/components/learnbridge/learning-view"
+import { StudyMaterialsView } from "@/components/learnbridge/study-materials-view"
+import type { StudentIdentity, StudentWorkspaceData } from "@/lib/learnbridge-types"
 
-type Section = "overview" | "learning" | "career"
+type Section = "overview" | "learning" | "career" | "study"
+
+type LearnBridgeAppProps = {
+  identity: StudentIdentity | null
+  workspace: StudentWorkspaceData
+  initialSection?: Section
+}
 
 const navigation: { id: Section; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "learning", label: "Learning support", icon: BookOpenCheck },
   { id: "career", label: "Career discovery", icon: Compass },
+  { id: "study", label: "Syllabus library", icon: BookOpenText },
 ]
 
-export function LearnBridgeApp() {
-  const [section, setSection] = useState<Section>("overview")
+export function LearnBridgeApp({ identity, workspace, initialSection = "overview" }: LearnBridgeAppProps) {
+  const [section, setSection] = useState<Section>(initialSection)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   function navigate(nextSection: Section) {
@@ -75,14 +86,14 @@ export function LearnBridgeApp() {
           <div className="lb-sidebar-note">
             <span className="lb-note-icon"><LockKeyhole aria-hidden="true" /></span>
             <div>
-              <strong>Private by default</strong>
-              <p>No account needed. Career choices are not saved after you leave.</p>
+              <strong>{identity ? "Your private space" : "Keep your progress"}</strong>
+              <p>{identity ? "Your saved plans and syllabus files belong to your account." : "Create an account to save career plans and syllabus materials."}</p>
             </div>
           </div>
           <div className="lb-sidebar-profile">
-            <span className="lb-avatar" aria-hidden="true">L</span>
-            <span className="lb-profile-copy"><strong>Learner</strong><small>Choose your class to begin</small></span>
-            <span className="lb-profile-dot" aria-label="Student learning space" />
+            <span className="lb-avatar" aria-hidden="true">{identity?.name.trim().charAt(0).toUpperCase() || "L"}</span>
+            <span className="lb-profile-copy"><strong>{identity?.name ?? "Learner"}</strong><small>{workspace.profile.level ?? "Choose your class to begin"}</small></span>
+            <span className="lb-profile-dot" aria-label={identity ? "Signed-in student" : "Student learning space"} />
           </div>
         </div>
       </aside>
@@ -99,8 +110,17 @@ export function LearnBridgeApp() {
             <span>{navigation.find((item) => item.id === section)?.label}</span>
           </div>
           <div className="lb-topbar-profile">
-            <span className="lb-sample-tag">STUDENT SPACE</span>
-            <span className="lb-avatar" aria-hidden="true">L</span>
+            {identity ? (
+              <>
+                <Link className="lb-topbar-account" href="/account">{identity.name}</Link>
+                <span className="lb-avatar" aria-hidden="true">{identity.name.trim().charAt(0).toUpperCase() || "L"}</span>
+              </>
+            ) : (
+              <>
+                <Link className="lb-inline-link" href="/sign-in">Sign in</Link>
+                <Link className="lb-topbar-cta" href="/sign-up">Create account</Link>
+              </>
+            )}
           </div>
           <Button
             type="button"
@@ -118,6 +138,14 @@ export function LearnBridgeApp() {
         {mobileMenuOpen && (
           <nav className="lb-mobile-nav" aria-label="Mobile navigation">
             {renderNavigation()}
+            {identity ? (
+              <Link className="lb-mobile-account-link" href="/account">My student account</Link>
+            ) : (
+              <div className="lb-mobile-account-actions">
+                <Link className="lb-inline-link" href="/sign-in">Sign in</Link>
+                <Link className="lb-topbar-cta" href="/sign-up">Create account</Link>
+              </div>
+            )}
           </nav>
         )}
 
@@ -126,10 +154,19 @@ export function LearnBridgeApp() {
             <DashboardView
               onStartLearning={() => navigate("learning")}
               onExploreCareers={() => navigate("career")}
+              onExploreSyllabus={() => navigate("study")}
             />
           )}
           {section === "learning" && <LearningView />}
-          {section === "career" && <CareerView />}
+          {section === "career" && <CareerView isAuthenticated={Boolean(identity)} savedCareerPlan={workspace.careerPlan} />}
+          {section === "study" && (
+            <StudyMaterialsView
+              isAuthenticated={Boolean(identity)}
+              initialLevel={workspace.profile.level}
+              initialDocuments={workspace.documents}
+              initialMaterials={workspace.materials}
+            />
+          )}
           <footer className="lb-footer-note">
             <LockKeyhole aria-hidden="true" />
             <span>AI guidance is a starting point, not a decision. Discuss subject and career choices with a trusted teacher, parent or counsellor.</span>
