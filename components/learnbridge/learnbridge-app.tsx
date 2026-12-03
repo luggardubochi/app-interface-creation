@@ -34,7 +34,7 @@ export function LearnBridgeApp() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  function renderNavigation(mobile = false) {
+  function renderNavigation() {
     return navigation.map((item) => {
       const Icon = item.icon
       const active = section === item.id
@@ -51,7 +51,6 @@ export function LearnBridgeApp() {
           <Icon data-icon="inline-start" aria-hidden="true" />
           <span>{item.label}</span>
           {active && <ChevronRight className="lb-nav-chevron" aria-hidden="true" />}
-          {mobile && <span className="sr-only">, selected</span>}
         </Button>
       )
     })
@@ -118,7 +117,7 @@ export function LearnBridgeApp() {
 
         {mobileMenuOpen && (
           <nav className="lb-mobile-nav" aria-label="Mobile navigation">
-            {renderNavigation(true)}
+            {renderNavigation()}
           </nav>
         )}
 

@@ -193,7 +193,7 @@ export function LearningView() {
               <div className={`lb-answer-feedback${selectedOption === question.answerIndex ? " is-positive" : " is-supportive"}`} role="status" aria-live="polite">
                 {selectedOption === question.answerIndex ? <CheckCircle2 aria-hidden="true" /> : <Lightbulb aria-hidden="true" />}
                 <div>
-                  <strong>{selectedOption === question.answerIndex ? "That is right. Nice thinking." : "Good try. Let&apos;s work it through."}</strong>
+                  <strong>{selectedOption === question.answerIndex ? "That is right. Nice thinking." : "Good try. Let's work it through."}</strong>
                   <p>{question.explanation}</p>
                 </div>
               </div>
