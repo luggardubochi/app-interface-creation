@@ -16,12 +16,14 @@ import {
   X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { LEARNING_TOPICS, QUIZ_BANK, type TopicId } from "@/lib/learnbridge-content"
+import { LEARNING_LEVELS, LEARNING_TOPICS, QUIZ_BANK, type LearningLevel, type TopicId } from "@/lib/learnbridge-content"
 
 type CoachResponse = { text?: string; error?: string }
 
 export function LearningView() {
   const [topicId, setTopicId] = useState<TopicId | null>(null)
+  const [levelId, setLevelId] = useState<LearningLevel>("JSS1")
+  const [subjectFilter, setSubjectFilter] = useState("All subjects")
   const [questionIndex, setQuestionIndex] = useState(0)
   const [selectedOption, setSelectedOption] = useState<number | null>(null)
   const [answers, setAnswers] = useState<number[]>([])
@@ -32,6 +34,12 @@ export function LearningView() {
 
   const questions = topicId ? QUIZ_BANK[topicId] : []
   const topic = LEARNING_TOPICS.find((item) => item.id === topicId)
+  const availableSubjects = Array.from(new Set(
+    LEARNING_TOPICS.filter((item) => item.levels.includes(levelId)).map((item) => item.subject),
+  ))
+  const visibleTopics = LEARNING_TOPICS.filter(
+    (item) => item.levels.includes(levelId) && (subjectFilter === "All subjects" || item.subject === subjectFilter),
+  )
   const question = questions[questionIndex]
   const score = useMemo(
     () => questions.reduce((total, item, index) => total + (answers[index] === item.answerIndex ? 1 : 0), 0),
@@ -40,6 +48,7 @@ export function LearningView() {
   const progress = questions.length ? ((questionIndex + (showFeedback ? 1 : 0)) / questions.length) * 100 : 0
 
   function beginTopic(nextTopicId: TopicId) {
+    window.scrollTo({ top: 0, behavior: "instant" })
     setTopicId(nextTopicId)
     setQuestionIndex(0)
     setSelectedOption(null)
@@ -50,6 +59,7 @@ export function LearningView() {
   }
 
   function returnToTopics() {
+    window.scrollTo({ top: 0, behavior: "instant" })
     setTopicId(null)
     setQuestionIndex(0)
     setSelectedOption(null)
@@ -83,7 +93,7 @@ export function LearningView() {
       const response = await fetch("/api/learnbridge/coach", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "learning", topicId, answers }),
+        body: JSON.stringify({ kind: "learning", topicId, levelId, answers }),
       })
       const data = (await response.json()) as CoachResponse
       if (!response.ok || !data.text) throw new Error(data.error || "The learning guide is unavailable.")
@@ -104,34 +114,57 @@ export function LearningView() {
         <>
           <header className="lb-page-heading">
             <div>
-              <p className="lb-eyebrow">LEARNING SUPPORT</p>
-              <h1>Let&apos;s make maths click<span className="lb-greeting-dot">.</span></h1>
-              <p className="lb-page-intro">Choose one topic for a friendly five-question check. You can take your time.</p>
+              <p className="lb-eyebrow">LEARNING SUPPORT · JSS1–SS3</p>
+              <h1>Build confidence, one topic at a time<span className="lb-greeting-dot">.</span></h1>
+              <p className="lb-page-intro">Choose your class and a school subject, then try a short, friendly topic check.</p>
             </div>
             <span className="lb-demo-pill"><span /> No grades, just guidance</span>
           </header>
 
-          <section className="lb-topic-intro" aria-label="About the maths check">
+          <section className="lb-topic-intro" aria-label="About the practice checks">
             <div className="lb-topic-intro-icon"><BookOpenCheck aria-hidden="true" /></div>
             <div>
               <strong>Small steps. Clear explanations.</strong>
-              <p>After each answer, see a worked example. At the end, ask LearnBridge for a short revision plan.</p>
+              <p>Review a worked explanation after every answer, then ask LearnBridge for a revision plan based on your class and topic.</p>
             </div>
           </section>
 
           <section className="lb-section lb-topic-section" aria-labelledby="topic-heading">
             <div className="lb-section-heading">
               <div>
-                <p className="lb-eyebrow">MATHEMATICS · JSS1–JSS3</p>
-                <h2 id="topic-heading">Pick a starting point</h2>
+                <p className="lb-eyebrow">PRACTICE LIBRARY · JSS1–SS3</p>
+                <h2 id="topic-heading">Find a topic to practise</h2>
               </div>
-              <span className="lb-topic-count">3 topics · 5 questions each</span>
+              <span className="lb-topic-count">{visibleTopics.length} topics · 5 questions each</span>
+            </div>
+            <div className="lb-learning-filters">
+              <label className="lb-learning-filter" htmlFor="learning-level">
+                <span>Class level</span>
+                <select
+                  id="learning-level"
+                  value={levelId}
+                  onChange={(event) => {
+                    setLevelId(event.target.value as LearningLevel)
+                    setSubjectFilter("All subjects")
+                  }}
+                >
+                  {LEARNING_LEVELS.map((level) => <option key={level} value={level}>{level.startsWith("JSS") ? `JSS ${level.slice(3)}` : `SS ${level.slice(2)}`}</option>)}
+                </select>
+              </label>
+              <label className="lb-learning-filter" htmlFor="learning-subject">
+                <span>Subject</span>
+                <select id="learning-subject" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)}>
+                  <option>All subjects</option>
+                  {availableSubjects.map((subject) => <option key={subject}>{subject}</option>)}
+                </select>
+              </label>
             </div>
             <div className="lb-topic-grid">
-              {LEARNING_TOPICS.map((item, index) => (
+              {visibleTopics.map((item, index) => (
                 <button key={item.id} type="button" className="lb-topic-card" onClick={() => beginTopic(item.id)}>
-                  <span className={`lb-topic-index lb-topic-index-${index + 1}`}>0{index + 1}</span>
+                  <span className={`lb-topic-index lb-topic-index-${(index % 2) + 1}`}>{String(index + 1).padStart(2, "0")}</span>
                   <span className="lb-topic-card-title">{item.title}</span>
+                  <span className="lb-topic-card-subject">{item.subject}</span>
                   <span className="lb-topic-card-description">{item.description}</span>
                   <span className="lb-topic-card-bottom">{item.focus}<ArrowRight aria-hidden="true" /></span>
                 </button>
@@ -141,7 +174,7 @@ export function LearningView() {
 
           <div className="lb-content-note">
             <CircleHelp aria-hidden="true" />
-            <p>These questions are a prototype activity, not a school exam or a measure of ability.</p>
+            <p>These practice questions are a learning aid, not an official exam or a measure of ability. Check your school&apos;s syllabus with a teacher.</p>
           </div>
         </>
       ) : question ? (

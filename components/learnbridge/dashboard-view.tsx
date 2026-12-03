@@ -35,7 +35,7 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
           <p>Build confidence in what you are learning now, then explore where your interests could take you.</p>
           <div className="lb-hero-actions">
             <Button type="button" variant="secondary" className="lb-hero-button" onClick={onStartLearning}>
-              Start a maths check <ArrowRight data-icon="inline-end" aria-hidden="true" />
+              Start a learning check <ArrowRight data-icon="inline-end" aria-hidden="true" />
             </Button>
             <button className="lb-hero-text-button" type="button" onClick={onExploreCareers}>
               Explore careers <ArrowUpRight aria-hidden="true" />
@@ -73,10 +73,10 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
               <span className="lb-path-icon"><BookOpen aria-hidden="true" /></span>
               <span className="lb-path-label">LEARNING SUPPORT</span>
             </div>
-            <h3>Make maths feel more manageable.</h3>
-            <p>Try five short questions in fractions, algebra or percentages. Get clear explanations and a small next-step plan.</p>
+            <h3>Make school subjects feel more manageable.</h3>
+            <p>Practise maths, English, science, social studies and more. Choose a class from JSS1 through SS3 and get clear explanations.</p>
             <div className="lb-path-bottom">
-              <span><Target aria-hidden="true" /> JSS1–JSS3 · Mathematics</span>
+              <span><Target aria-hidden="true" /> JSS1–SS3 · Multiple subjects</span>
               <Button type="button" variant="outline" className="lb-path-button" onClick={onStartLearning}>
                 Choose a topic <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </Button>

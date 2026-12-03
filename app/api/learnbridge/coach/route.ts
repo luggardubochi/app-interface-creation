@@ -4,10 +4,12 @@ import {
   CAREER_ASPIRATIONS,
   CAREER_INTERESTS,
   CAREER_SUBJECTS,
+  LEARNING_LEVELS,
   LEARNING_TOPICS,
   QUIZ_BANK,
   type CareerAspirationId,
   type CareerInterestId,
+  type LearningLevel,
   type TopicId,
 } from "@/lib/learnbridge-content"
 
@@ -25,9 +27,11 @@ function isAllowedStringArray(value: unknown, allowed: Set<string>, maximum: num
   return Array.isArray(value) && value.length > 0 && value.length <= maximum && value.every((item) => typeof item === "string" && allowed.has(item))
 }
 
-function makeLearningPrompt(topicId: TopicId, answers: number[]) {
+function makeLearningPrompt(topicId: TopicId, levelId: LearningLevel, answers: number[]) {
   const questions = QUIZ_BANK[topicId]
-  const topicTitle = LEARNING_TOPICS.find((topic) => topic.id === topicId)?.title ?? "Mathematics"
+  const topic = LEARNING_TOPICS.find((item) => item.id === topicId)
+  const topicTitle = topic?.title ?? "the selected topic"
+  const subject = topic?.subject ?? "the selected subject"
   const correctCount = answers.reduce((total, answer, index) => total + (answer === questions[index].answerIndex ? 1 : 0), 0)
   const missed = questions
     .map((question, index) => ({ question, answer: answers[index], index }))
@@ -36,7 +40,7 @@ function makeLearningPrompt(topicId: TopicId, answers: number[]) {
   return {
     correctCount,
     prompt: [
-      `A JSS learner completed a five-question ${topicTitle} check. The verified score is ${correctCount} out of ${questions.length}; do not change it.`,
+      `A ${levelId} learner completed a ${questions.length}-question ${topicTitle} check in ${subject}. The verified score is ${correctCount} out of ${questions.length}; do not change it.`,
       missed.length
         ? `For any missed questions, use only these checked explanations:\n${missed.map(({ question, index }) => `${index + 1}. ${question.prompt} Correct explanation: ${question.explanation}`).join("\n")}`
         : "All five answers were correct. Do not invent a weak area.",
@@ -63,17 +67,28 @@ export async function POST(request: Request) {
   }
 
   if (body.kind === "learning") {
+    const topicId = typeof body.topicId === "string" && allowedTopicIds.has(body.topicId as TopicId)
+      ? body.topicId as TopicId
+      : null
+    const learningTopic = topicId ? LEARNING_TOPICS.find((item) => item.id === topicId) : undefined
+    const levelId = typeof body.levelId === "string" && LEARNING_LEVELS.includes(body.levelId as LearningLevel)
+      ? body.levelId as LearningLevel
+      : null
+    const questions = topicId ? QUIZ_BANK[topicId] : []
+
     if (
-      typeof body.topicId !== "string" ||
-      !allowedTopicIds.has(body.topicId as TopicId) ||
+      !topicId ||
+      !learningTopic ||
+      !levelId ||
+      !learningTopic.levels.includes(levelId) ||
       !Array.isArray(body.answers) ||
-      body.answers.length !== 5 ||
-      !body.answers.every((answer) => Number.isInteger(answer) && answer >= 0 && answer <= 3)
+      body.answers.length !== questions.length ||
+      !body.answers.every((answer, index) => Number.isInteger(answer) && answer >= 0 && answer < questions[index].options.length)
     ) {
       return NextResponse.json({ error: "The learning check could not be verified." }, { status: 400 })
     }
 
-    const { correctCount, prompt } = makeLearningPrompt(body.topicId as TopicId, body.answers as number[])
+    const { correctCount, prompt } = makeLearningPrompt(topicId, levelId, body.answers as number[])
 
     try {
       const result = await generateText({

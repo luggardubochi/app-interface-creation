@@ -853,6 +853,40 @@
   font-size: 11px;
 }
 
+.lb-learning-filters {
+  display: grid;
+  max-width: 520px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.lb-learning-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.lb-learning-filter select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.lb-learning-filter select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .lb-topic-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -901,6 +935,13 @@
   font-size: 16px;
   font-weight: 680;
   letter-spacing: -0.3px;
+}
+
+.lb-topic-card-subject {
+  margin-top: 5px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 650;
 }
 
 .lb-topic-card-description {
