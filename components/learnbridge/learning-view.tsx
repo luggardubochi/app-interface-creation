@@ -246,7 +246,7 @@ export function LearningView() {
               )}
             </div>
           </section>
-          <p className="lb-privacy-inline"><CircleHelp aria-hidden="true" /> Your answers are used only for this demo session and are not saved.</p>
+          <p className="lb-privacy-inline"><CircleHelp aria-hidden="true" /> Your answers are used only for this visit and are not saved.</p>
         </>
       ) : (
         <>

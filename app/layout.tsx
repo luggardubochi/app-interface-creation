@@ -7,7 +7,7 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" })
 
 export const metadata: Metadata = {
   title: "LearnBridge AI — Learning that opens doors",
-  description: "A supportive learning and career exploration prototype for secondary school students in Nigeria.",
+  description: "Learning support and practical career exploration for secondary school students in Nigeria, from JSS1 through SS3.",
   applicationName: "LearnBridge AI",
   generator: "v0.app",
   icons: {

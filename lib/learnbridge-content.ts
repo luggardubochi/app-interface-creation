@@ -326,11 +326,119 @@ export const QUIZ_BANK: Record<TopicId, QuizQuestion[]> = {
 
 export const CAREER_SUBJECTS = [
   "Mathematics",
+  "English Language",
   "Basic Science",
-  "ICT",
-  "English & Creative Arts",
+  "Basic Technology",
+  "Digital Literacy / ICT",
+  "Creative Arts",
   "Social Studies",
+  "Civic Education",
+  "Agricultural Science",
+  "Business Studies",
+  "Biology",
+  "Chemistry",
+  "Physics",
+  "Further Mathematics",
+  "Computer Studies / ICT",
+  "Economics",
+  "Commerce",
+  "Accounting",
+  "Geography",
+  "Government",
+  "Literature in English",
+  "Technical Drawing",
+  "Food and Nutrition",
+  "Visual Arts",
 ] as const
+
+export const CAREER_SUBJECTS_BY_LEVEL: Record<LearningLevel, readonly string[]> = {
+  JSS1: ["Mathematics", "English Language", "Basic Science", "Basic Technology", "Digital Literacy / ICT", "Creative Arts", "Social Studies", "Civic Education", "Agricultural Science", "Business Studies"],
+  JSS2: ["Mathematics", "English Language", "Basic Science", "Basic Technology", "Digital Literacy / ICT", "Creative Arts", "Social Studies", "Civic Education", "Agricultural Science", "Business Studies"],
+  JSS3: ["Mathematics", "English Language", "Basic Science", "Basic Technology", "Digital Literacy / ICT", "Creative Arts", "Social Studies", "Civic Education", "Agricultural Science", "Business Studies"],
+  SS1: ["Mathematics", "English Language", "Biology", "Chemistry", "Physics", "Further Mathematics", "Agricultural Science", "Computer Studies / ICT", "Economics", "Commerce", "Accounting", "Geography", "Government", "Literature in English", "Technical Drawing", "Food and Nutrition", "Visual Arts"],
+  SS2: ["Mathematics", "English Language", "Biology", "Chemistry", "Physics", "Further Mathematics", "Agricultural Science", "Computer Studies / ICT", "Economics", "Commerce", "Accounting", "Geography", "Government", "Literature in English", "Technical Drawing", "Food and Nutrition", "Visual Arts"],
+  SS3: ["Mathematics", "English Language", "Biology", "Chemistry", "Physics", "Further Mathematics", "Agricultural Science", "Computer Studies / ICT", "Economics", "Commerce", "Accounting", "Geography", "Government", "Literature in English", "Technical Drawing", "Food and Nutrition", "Visual Arts"],
+}
+
+export type CareerAction = {
+  id: string
+  title: string
+  description: string
+}
+
+export type CareerGuidancePlan = {
+  heading: string
+  introduction: string
+  actions: CareerAction[]
+  subjectNote: string
+}
+
+const CAREER_GUIDANCE_PLANS: Record<LearningLevel, CareerGuidancePlan> = {
+  JSS1: {
+    heading: "Start noticing what you enjoy",
+    introduction: "You do not need to choose one career yet. Use small, free activities to learn what interests you.",
+    actions: [
+      { id: "notice", title: "Notice your favourite moments", description: "For one school week, write down two lessons or activities you enjoyed and what you liked about them." },
+      { id: "try", title: "Try one small project", description: "Make a drawing, simple model, story or observation journal connected to one interest. Use materials you already have." },
+      { id: "share", title: "Talk it through with an adult", description: "Tell a teacher or trusted adult what you enjoyed. Ask them to help you find one more safe activity to try." },
+    ],
+    subjectNote: "At this stage, explore broadly. Subject names and choices vary between schools, so ask a teacher what is available to you.",
+  },
+  JSS2: {
+    heading: "Explore a few directions",
+    introduction: "Compare possibilities through real activities, not just job titles. Your interests can change as you learn.",
+    actions: [
+      { id: "compare", title: "Pick two careers to investigate", description: "Use the career cards as starting points. For each one, find out what people actually do in a normal working day." },
+      { id: "try", title: "Test one related activity", description: "Try a short, free activity: explain a topic, sketch a design, solve a practical problem or observe something in nature." },
+      { id: "ask", title: "Ask what skills matter", description: "Ask a subject teacher which school skills are useful in each direction. Note what sounds enjoyable and what you want to learn." },
+    ],
+    subjectNote: "Keep building a broad foundation. Confirm subject names and school options with a teacher rather than ruling out a path early.",
+  },
+  JSS3: {
+    heading: "Prepare for senior secondary choices",
+    introduction: "You are approaching subject choices. Use your curiosity to ask good questions, not to lock yourself into one job.",
+    actions: [
+      { id: "compare", title: "Shortlist two possible paths", description: "Write what attracts you to each path, the subjects or skills it may use, and one thing you still need to find out." },
+      { id: "subjects", title: "Discuss senior subjects before choosing", description: "Take your shortlist to a guidance counsellor or subject teacher. Ask which combinations keep each option open at your school." },
+      { id: "review", title: "Make a flexible first plan", description: "Choose subjects based on your strengths, interests and advice from school. Review your ideas after trying new senior-secondary topics." },
+    ],
+    subjectNote: "Subject combinations and availability differ by school and career route. Confirm current choices with your school counsellor before selecting them.",
+  },
+  SS1: {
+    heading: "Build evidence from what you try",
+    introduction: "Use the first senior-secondary year to test interests and learn which subjects and activities keep you engaged.",
+    actions: [
+      { id: "compare", title: "Compare two career directions", description: "For each, note the everyday work, the problems it solves and the subjects or skills it appears to use." },
+      { id: "try", title: "Complete a small practical project", description: "Try a school club, class project or safe community activity related to one direction. Ask a teacher before arranging anything outside school." },
+      { id: "review", title: "Reflect on the experience", description: "Write what felt interesting, difficult or surprising. Use that evidence to decide what you want to explore next." },
+    ],
+    subjectNote: "Keep checking that your subjects fit more than one option you may be considering. Ask teachers about current school requirements.",
+  },
+  SS2: {
+    heading: "Check pathways before making plans",
+    introduction: "Start comparing real training routes and current entry information with a trusted adult. Do not rely on old requirements.",
+    actions: [
+      { id: "compare", title: "Compare two education routes", description: "Explore relevant university, polytechnic, college or vocational training options. Note what each route teaches and where to verify details." },
+      { id: "requirements", title: "Verify current subject requirements", description: "Ask your counsellor and check official institution and examination sources for the exact subjects and entry rules that apply now." },
+      { id: "ask", title: "Get feedback on your shortlist", description: "Discuss your subjects, interests and options with a school counsellor or teacher. Ask what to strengthen before your final year." },
+    ],
+    subjectNote: "Admission and examination requirements change. Check the official institution and examination sources with a counsellor; this guide does not set eligibility.",
+  },
+  SS3: {
+    heading: "Turn your shortlist into next steps",
+    introduction: "You can prepare for the next stage while keeping a backup route. Check every important detail with official sources and people who know your situation.",
+    actions: [
+      { id: "shortlist", title: "Choose a first and an alternative route", description: "List the programmes or training options you are considering, plus one alternative that still fits your interests." },
+      { id: "verify", title: "Confirm requirements and dates", description: "With a parent, guardian or counsellor, check current subject requirements, application steps and deadlines on official sources." },
+      { id: "plan", title: "Write a practical preparation plan", description: "Break your next action into manageable tasks, such as asking a question, gathering information or preparing for an approved assessment." },
+    ],
+    subjectNote: "This guide cannot confirm eligibility or guarantee admission. Verify current rules, dates and fees directly with official institutions and examination bodies.",
+  },
+}
+
+export function getCareerGuidancePlan(level: LearningLevel): CareerGuidancePlan {
+  return CAREER_GUIDANCE_PLANS[level]
+}
 
 export const CAREER_INTERESTS = [
   { id: "puzzles", label: "Solving puzzles", detail: "I like finding patterns or answers." },
@@ -371,7 +479,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Software developer",
     field: "Technology",
     description: "Plans and builds digital tools, websites or apps that help people solve everyday problems.",
-    subjects: ["Mathematics", "ICT"],
+    subjects: ["Mathematics", "Digital Literacy / ICT", "Computer Studies / ICT"],
     skills: ["Logical thinking", "Problem solving", "Teamwork"],
     nextStep: "Try designing a simple app on paper, then ask a teacher about beginner coding activities.",
     interestTags: ["puzzles", "building", "organising"],
@@ -382,7 +490,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Nurse or health worker",
     field: "Health",
     description: "Supports people to stay healthy, understand care and feel looked after.",
-    subjects: ["Basic Science", "Mathematics", "English & Creative Arts"],
+    subjects: ["Basic Science", "Biology", "Chemistry", "Mathematics", "English Language"],
     skills: ["Care", "Clear communication", "Careful observation"],
     nextStep: "Learn how different health workers help a community and talk through the subjects with a trusted adult.",
     interestTags: ["helping", "organising"],
@@ -393,7 +501,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Civil engineer",
     field: "Engineering",
     description: "Helps plan and improve structures such as roads, bridges, buildings and water systems.",
-    subjects: ["Mathematics", "Basic Science"],
+    subjects: ["Mathematics", "Basic Science", "Physics", "Chemistry", "Basic Technology", "Technical Drawing"],
     skills: ["Design", "Careful planning", "Teamwork"],
     nextStep: "Build a small model bridge and notice how its shape affects how much it can hold.",
     interestTags: ["puzzles", "building", "organising"],
@@ -404,7 +512,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Teacher or learning designer",
     field: "Education",
     description: "Helps learners understand new ideas and creates clear ways to practise them.",
-    subjects: ["English & Creative Arts", "Mathematics", "Social Studies"],
+    subjects: ["English Language", "Mathematics", "Social Studies", "Literature in English", "Creative Arts"],
     skills: ["Patience", "Communication", "Creativity"],
     nextStep: "Choose one topic you enjoy and make a short, friendly explanation for a classmate.",
     interestTags: ["helping", "creating", "organising"],
@@ -415,7 +523,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Graphic or product designer",
     field: "Creative industries",
     description: "Uses images, layouts or objects to make ideas easier to understand and use.",
-    subjects: ["English & Creative Arts", "ICT", "Mathematics"],
+    subjects: ["Creative Arts", "Visual Arts", "Digital Literacy / ICT", "Computer Studies / ICT", "Mathematics"],
     skills: ["Visual thinking", "Curiosity", "Explaining ideas"],
     nextStep: "Redesign a poster or everyday object and ask someone what feels clearer or easier to use.",
     interestTags: ["creating", "puzzles", "building"],
@@ -426,7 +534,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Agriculture or environmental scientist",
     field: "Science & nature",
     description: "Studies how food, plants, animals and the environment can be cared for and improved.",
-    subjects: ["Basic Science", "Mathematics", "Social Studies"],
+    subjects: ["Basic Science", "Mathematics", "Social Studies", "Agricultural Science", "Biology", "Chemistry", "Geography"],
     skills: ["Observation", "Research", "Practical problem solving"],
     nextStep: "Keep a simple observation journal about a plant, garden or local food-growing project.",
     interestTags: ["nature", "puzzles", "organising"],
@@ -437,7 +545,7 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Small-business founder",
     field: "Business",
     description: "Finds a need, tests an idea and organises people or resources to offer something useful.",
-    subjects: ["Mathematics", "English & Creative Arts", "Social Studies"],
+    subjects: ["Mathematics", "English Language", "Social Studies", "Business Studies", "Economics", "Commerce", "Accounting"],
     skills: ["Planning", "Communication", "Learning from feedback"],
     nextStep: "Notice a small problem people around you have and sketch one helpful idea to discuss with an adult.",
     interestTags: ["organising", "creating", "helping"],
@@ -448,11 +556,99 @@ export const CAREER_PROFILES: CareerProfile[] = [
     title: "Environmental health officer",
     field: "Public service",
     description: "Works with communities to understand healthy surroundings, clean water and safe public spaces.",
-    subjects: ["Basic Science", "Social Studies", "English & Creative Arts"],
+    subjects: ["Basic Science", "Social Studies", "English Language", "Biology", "Chemistry", "Geography", "Civic Education"],
     skills: ["Observation", "Communication", "Community care"],
     nextStep: "Explore how local communities protect health and the environment, with a teacher or family member.",
     interestTags: ["nature", "helping", "organising"],
     aspirationTags: ["health", "food", "community"],
+  },
+  {
+    id: "architect",
+    title: "Architect or building designer",
+    field: "Design & construction",
+    description: "Plans spaces where people live, learn and work, balancing how a place looks with how it functions.",
+    subjects: ["Mathematics", "Physics", "Technical Drawing", "Creative Arts", "Visual Arts"],
+    skills: ["Spatial thinking", "Drawing", "Listening to people"],
+    nextStep: "Sketch a room or community space that could work better and explain the choices you made.",
+    interestTags: ["building", "creating", "puzzles"],
+    aspirationTags: ["tools", "community", "stories"],
+  },
+  {
+    id: "accountant",
+    title: "Accountant or finance worker",
+    field: "Business & finance",
+    description: "Helps people and organisations understand money, keep clear records and make careful plans.",
+    subjects: ["Mathematics", "Accounting", "Economics", "Commerce", "Business Studies"],
+    skills: ["Accuracy", "Problem solving", "Clear communication"],
+    nextStep: "Plan a pretend school event budget on paper and check how each cost changes the total.",
+    interestTags: ["puzzles", "organising"],
+    aspirationTags: ["community", "tools"],
+  },
+  {
+    id: "lawyer",
+    title: "Lawyer or community advocate",
+    field: "Law & public service",
+    description: "Studies rules, explains people’s rights and helps resolve disagreements fairly.",
+    subjects: ["English Language", "Government", "Literature in English", "Civic Education", "Social Studies"],
+    skills: ["Listening", "Reasoning", "Speaking and writing clearly"],
+    nextStep: "Choose a classroom or community rule and practise explaining both why it exists and how it should be applied fairly.",
+    interestTags: ["helping", "creating", "organising"],
+    aspirationTags: ["stories", "learning", "community"],
+  },
+  {
+    id: "journalist",
+    title: "Journalist or writer",
+    field: "Media & communication",
+    description: "Finds useful information and shares clear, accurate stories with different audiences.",
+    subjects: ["English Language", "Literature in English", "Creative Arts", "Government", "Social Studies"],
+    skills: ["Curiosity", "Research", "Writing"],
+    nextStep: "Write a short report about a school activity and ask a reader which details were clearest.",
+    interestTags: ["creating", "helping", "organising"],
+    aspirationTags: ["stories", "learning", "community"],
+  },
+  {
+    id: "renewable-energy-technician",
+    title: "Renewable energy technician",
+    field: "Engineering & energy",
+    description: "Helps install, maintain or improve equipment that uses sources such as sunlight to provide energy.",
+    subjects: ["Mathematics", "Physics", "Basic Technology", "Technical Drawing", "Computer Studies / ICT"],
+    skills: ["Practical problem solving", "Careful observation", "Teamwork"],
+    nextStep: "Draw how sunlight reaches a building during the day and discuss safe ways people use solar energy.",
+    interestTags: ["building", "puzzles", "nature"],
+    aspirationTags: ["tools", "community", "food"],
+  },
+  {
+    id: "nutritionist",
+    title: "Nutrition or food scientist",
+    field: "Health & food science",
+    description: "Explores how food is grown, prepared and used to support health and wellbeing.",
+    subjects: ["Biology", "Chemistry", "Agricultural Science", "Food and Nutrition", "Basic Science"],
+    skills: ["Observation", "Research", "Communication"],
+    nextStep: "Compare how a familiar food is grown or made, and ask a teacher how science helps keep food safe.",
+    interestTags: ["helping", "nature", "puzzles"],
+    aspirationTags: ["health", "food", "learning"],
+  },
+  {
+    id: "counsellor",
+    title: "Counsellor or youth-support worker",
+    field: "Education & wellbeing",
+    description: "Listens carefully and helps people find information, support and practical ways forward.",
+    subjects: ["English Language", "Biology", "Government", "Civic Education", "Social Studies"],
+    skills: ["Empathy", "Listening", "Respecting privacy"],
+    nextStep: "Notice what makes a helpful listener and discuss with a teacher how trained adults support young people safely.",
+    interestTags: ["helping", "organising"],
+    aspirationTags: ["health", "learning", "community"],
+  },
+  {
+    id: "data-analyst",
+    title: "Data analyst",
+    field: "Technology & research",
+    description: "Looks for patterns in information and explains what those patterns might mean for a decision.",
+    subjects: ["Mathematics", "Further Mathematics", "Computer Studies / ICT", "Economics", "Geography"],
+    skills: ["Finding patterns", "Careful checking", "Explaining evidence"],
+    nextStep: "Collect a few non-personal observations, such as weather over a week, and make a simple table or chart on paper.",
+    interestTags: ["puzzles", "organising", "building"],
+    aspirationTags: ["tools", "learning", "community"],
   },
 ]
 

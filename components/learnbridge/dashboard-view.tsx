@@ -22,10 +22,10 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
       <header className="lb-page-heading">
         <div>
           <p className="lb-eyebrow">YOUR NEXT STEP STARTS HERE</p>
-          <h1>Good morning, Tomi<span className="lb-greeting-dot">.</span></h1>
-          <p className="lb-page-intro">A little practice today can open up a lot of possibilities.</p>
+          <h1>Start with what interests you<span className="lb-greeting-dot">.</span></h1>
+          <p className="lb-page-intro">Build confidence in school and explore what you might want to do next.</p>
         </div>
-        <span className="lb-demo-pill"><span /> Sample learner</span>
+        <span className="lb-demo-pill"><span /> JSS1 through SS3</span>
       </header>
 
       <section className="lb-hero" aria-labelledby="hero-title">
@@ -100,7 +100,7 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
         </div>
       </section>
 
-      <section className="lb-lower-grid" aria-label="About your demo learning space">
+      <section className="lb-lower-grid" aria-label="About your learning space">
         <article className="lb-week-card">
           <div className="lb-week-heading">
             <div>
@@ -110,7 +110,7 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
             <span className="lb-week-mark"><Check aria-hidden="true" /></span>
           </div>
           <p>Try one topic, notice what feels clear, and ask for help wherever you get stuck. You do not need to know everything today.</p>
-          <div className="lb-demo-status"><span className="lb-demo-status-dot" /> Demo activity only <span>·</span> No scores are stored</div>
+          <div className="lb-demo-status"><span className="lb-demo-status-dot" /> Practice and reflection <span>·</span> Your choices are not saved</div>
         </article>
         <aside className="lb-support-card">
           <div className="lb-support-icon"><Sparkles aria-hidden="true" /></div>

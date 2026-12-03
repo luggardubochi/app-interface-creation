@@ -107,12 +107,17 @@ export async function POST(request: Request) {
   }
 
   if (body.kind === "career") {
+    const level = typeof body.level === "string" && LEARNING_LEVELS.includes(body.level as LearningLevel)
+      ? body.level as LearningLevel
+      : null
+
     if (
+      !level ||
       !isAllowedStringArray(body.subjects, allowedSubjects, CAREER_SUBJECTS.length) ||
       !isAllowedStringArray(body.interests, allowedInterests, CAREER_INTERESTS.length) ||
       !isAllowedStringArray(body.aspirations, allowedAspirations, CAREER_ASPIRATIONS.length)
     ) {
-      return NextResponse.json({ error: "Choose at least one option in each career section." }, { status: 400 })
+      return NextResponse.json({ error: "Choose your class and at least one option in each career section." }, { status: 400 })
     }
 
     const subjectLabels = body.subjects as string[]
@@ -122,9 +127,9 @@ export async function POST(request: Request) {
     try {
       const result = await generateText({
         model: MODEL,
-        system: "You are LearnBridge CareerGuide, a supportive career exploration helper for secondary school students in Nigeria. Use simple, respectful language and avoid stereotypes, certainty, rankings, or high-stakes advice. Offer several possibilities, not a single destiny. Connect every suggestion to the learner's chosen interests, and mention typical subjects, useful skills, and more than one kind of education or training route when relevant. Do not invent current admission requirements, fees, guaranteed outcomes, or professional licensing details. Tell the learner to verify changing requirements with the school, a trusted adult, and the relevant institution. Never ask for personal information.",
-        prompt: `The learner selected these school subjects: ${subjectLabels.join(", ")}. They enjoy: ${interestLabels.join(", ")}. They hope to: ${aspirationLabels.join(", ")}.\n\nSuggest three varied career possibilities. For each, briefly state why it could connect to these answers, one or two subjects or skills to explore, and a possible next learning step. Use a short numbered list and everyday language. Finish by saying that the ideas are possibilities to explore with a teacher, parent, or counsellor, not a test result or a final decision. Do not state exact admissions rules.`,
-        maxOutputTokens: 430,
+        system: "You are LearnBridge CareerGuide, a supportive career exploration helper for secondary school students in Nigeria, from JSS1 through SS3. Use simple, respectful, age-appropriate language. Avoid stereotypes, certainty, rankings, or high-stakes advice. Career ideas are possibilities, never a test result or a single destiny. Connect suggestions only to the learner's selected interests and subjects. Give practical, low-cost activities the learner can safely do at school or discuss with a trusted adult. For subject choices and education routes, remind the learner to verify current options with their school, a trusted adult, and official institution sources. Never invent admission requirements, fees, guaranteed outcomes, or licensing details. Never ask for personal information.",
+        prompt: `The learner is in ${level}. They selected these subjects: ${subjectLabels.join(", ")}. They enjoy: ${interestLabels.join(", ")}. They hope to: ${aspirationLabels.join(", ")}.\n\nSuggest three varied career possibilities and briefly explain how each could connect to their choices. Then guide them through a practical next step appropriate for ${level}: give one small activity to try, one question to ask a teacher or counsellor, and one way to learn more about a career or training route. Use short bullets and everyday language. Make clear that the student can change direction as they learn. Never give exact admission requirements or promise that a path is right for them.`,
+        maxOutputTokens: 600,
         temperature: 0.4,
         timeout: { totalMs: 20_000 },
       })

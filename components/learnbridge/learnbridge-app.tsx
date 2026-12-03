@@ -75,14 +75,14 @@ export function LearnBridgeApp() {
           <div className="lb-sidebar-note">
             <span className="lb-note-icon"><LockKeyhole aria-hidden="true" /></span>
             <div>
-              <strong>Just a demo</strong>
-              <p>Your answers are not saved. No personal details needed.</p>
+              <strong>Private by default</strong>
+              <p>No account needed. Career choices are not saved after you leave.</p>
             </div>
           </div>
           <div className="lb-sidebar-profile">
-            <span className="lb-avatar" aria-hidden="true">T</span>
-            <span className="lb-profile-copy"><strong>Tomi</strong><small>JSS2 · sample learner</small></span>
-            <span className="lb-profile-dot" aria-label="Sample profile" />
+            <span className="lb-avatar" aria-hidden="true">L</span>
+            <span className="lb-profile-copy"><strong>Learner</strong><small>Choose your class to begin</small></span>
+            <span className="lb-profile-dot" aria-label="Student learning space" />
           </div>
         </div>
       </aside>
@@ -99,8 +99,8 @@ export function LearnBridgeApp() {
             <span>{navigation.find((item) => item.id === section)?.label}</span>
           </div>
           <div className="lb-topbar-profile">
-            <span className="lb-sample-tag">SAMPLE PROFILE</span>
-            <span className="lb-avatar" aria-hidden="true">T</span>
+            <span className="lb-sample-tag">STUDENT SPACE</span>
+            <span className="lb-avatar" aria-hidden="true">L</span>
           </div>
           <Button
             type="button"
@@ -132,7 +132,7 @@ export function LearnBridgeApp() {
           {section === "career" && <CareerView />}
           <footer className="lb-footer-note">
             <LockKeyhole aria-hidden="true" />
-            <span>Prototype only: use a nickname, never share contact details, and discuss AI guidance with a trusted adult.</span>
+            <span>AI guidance is a starting point, not a decision. Discuss subject and career choices with a trusted teacher, parent or counsellor.</span>
           </footer>
         </main>
       </div>

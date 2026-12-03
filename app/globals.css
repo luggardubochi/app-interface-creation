@@ -1451,7 +1451,7 @@
   max-width: 580px;
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1486,8 +1486,8 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   font: inherit;
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   transition: border-color 140ms ease, background 140ms ease;
 }
 
@@ -1528,21 +1528,21 @@
 }
 
 .lb-choice-copy strong {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 670;
 }
 
 .lb-choice-copy small {
   margin-top: 3px;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
 .lb-validation-message {
   margin: 13px 0 0;
   color: var(--foreground);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -1558,7 +1558,7 @@
 
 .lb-selection-hint {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .lb-career-results-grid {
@@ -1621,7 +1621,7 @@
   color: var(--muted-foreground);
   background: var(--background);
   border-radius: 99px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 620;
 }
 
@@ -1637,7 +1637,7 @@
   min-height: 55px;
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -1649,7 +1649,7 @@
   display: block;
   margin-bottom: 6px;
   color: var(--foreground);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1664,13 +1664,13 @@
   color: var(--muted-foreground);
   background: var(--background);
   border-radius: 7px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .lb-career-detail > p {
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1681,7 +1681,7 @@
   margin-top: auto;
   padding: 12px 0 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1729,7 +1729,7 @@
 .lb-career-pathway > p {
   margin: 12px 0 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -1753,6 +1753,7 @@
 
 .lb-career-disclaimer {
   margin: -10px 0 0;
+  font-size: 13px;
 }
 
 @media (max-width: 1050px) {
@@ -2081,9 +2082,9 @@
     padding: 10px;
   }
 
-  .lb-choice-copy small {
-    font-size: 9px;
-  }
+.lb-choice-copy small {
+  font-size: 13px;
+}
 
   .lb-results-topline {
     align-items: flex-start;
@@ -2130,6 +2131,206 @@
 
   .lb-career-disclaimer {
     margin-top: -8px;
+  }
+}
+
+.lb-grade-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lb-grade-choice {
+  min-height: 68px;
+}
+
+.lb-subject-availability {
+  margin: 10px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-career-process,
+.lb-career-plan {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.lb-career-process-heading h2,
+.lb-career-plan-heading h2 {
+  margin: 5px 0 0;
+  color: var(--foreground);
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.45px;
+}
+
+.lb-career-process-heading > p:last-child,
+.lb-career-plan-heading > div > p:last-child {
+  margin: 6px 0 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.lb-career-process-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: career-step;
+}
+
+.lb-career-process-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  counter-increment: career-step;
+}
+
+.lb-career-process-list li::before {
+  content: counter(career-step, decimal-leading-zero);
+  color: var(--primary);
+  font-family: var(--font-geist);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.lb-career-process-list strong {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.lb-career-process-list span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lb-career-plan-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lb-career-plan-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  color: var(--primary);
+  background: var(--secondary);
+  border-radius: 12px;
+}
+
+.lb-career-plan-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lb-career-plan-list {
+  display: grid;
+  gap: 9px;
+  margin: 17px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-career-action {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px;
+  color: var(--foreground);
+  text-align: left;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lb-career-action:hover,
+.lb-career-action.is-complete {
+  background: color-mix(in srgb, var(--secondary) 55%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+.lb-career-action-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  color: var(--primary-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.lb-career-action.is-complete .lb-career-action-check {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.lb-career-action-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lb-career-action-copy strong,
+.lb-career-action-copy small {
+  display: block;
+}
+
+.lb-career-action-copy strong {
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.lb-career-action-copy small {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-career-plan-note,
+.lb-career-plan-progress {
+  margin: 13px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-career-plan-progress {
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .lb-grade-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lb-career-process,
+  .lb-career-plan {
+    padding: 16px;
+  }
+
+  .lb-career-process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
