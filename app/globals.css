@@ -853,6 +853,40 @@
   font-size: 11px;
 }
 
+.lb-learning-filters {
+  display: grid;
+  max-width: 520px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.lb-learning-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.lb-learning-filter select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.lb-learning-filter select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .lb-topic-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -901,6 +935,13 @@
   font-size: 16px;
   font-weight: 680;
   letter-spacing: -0.3px;
+}
+
+.lb-topic-card-subject {
+  margin-top: 5px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 650;
 }
 
 .lb-topic-card-description {
@@ -1410,7 +1451,7 @@
   max-width: 580px;
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -1445,8 +1486,8 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   font: inherit;
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   transition: border-color 140ms ease, background 140ms ease;
 }
 
@@ -1487,21 +1528,21 @@
 }
 
 .lb-choice-copy strong {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 670;
 }
 
 .lb-choice-copy small {
   margin-top: 3px;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
 .lb-validation-message {
   margin: 13px 0 0;
   color: var(--foreground);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -1517,7 +1558,7 @@
 
 .lb-selection-hint {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .lb-career-results-grid {
@@ -1580,7 +1621,7 @@
   color: var(--muted-foreground);
   background: var(--background);
   border-radius: 99px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 620;
 }
 
@@ -1596,7 +1637,7 @@
   min-height: 55px;
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.55;
 }
 
@@ -1608,7 +1649,7 @@
   display: block;
   margin-bottom: 6px;
   color: var(--foreground);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1623,13 +1664,13 @@
   color: var(--muted-foreground);
   background: var(--background);
   border-radius: 7px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .lb-career-detail > p {
   margin: 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1640,7 +1681,7 @@
   margin-top: auto;
   padding: 12px 0 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1688,7 +1729,7 @@
 .lb-career-pathway > p {
   margin: 12px 0 0;
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -1712,6 +1753,7 @@
 
 .lb-career-disclaimer {
   margin: -10px 0 0;
+  font-size: 13px;
 }
 
 @media (max-width: 1050px) {
@@ -2040,9 +2082,9 @@
     padding: 10px;
   }
 
-  .lb-choice-copy small {
-    font-size: 9px;
-  }
+.lb-choice-copy small {
+  font-size: 13px;
+}
 
   .lb-results-topline {
     align-items: flex-start;
@@ -2092,6 +2134,206 @@
   }
 }
 
+.lb-grade-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lb-grade-choice {
+  min-height: 68px;
+}
+
+.lb-subject-availability {
+  margin: 10px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-career-process,
+.lb-career-plan {
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.lb-career-process-heading h2,
+.lb-career-plan-heading h2 {
+  margin: 5px 0 0;
+  color: var(--foreground);
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.45px;
+}
+
+.lb-career-process-heading > p:last-child,
+.lb-career-plan-heading > div > p:last-child {
+  margin: 6px 0 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.lb-career-process-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: career-step;
+}
+
+.lb-career-process-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  counter-increment: career-step;
+}
+
+.lb-career-process-list li::before {
+  content: counter(career-step, decimal-leading-zero);
+  color: var(--primary);
+  font-family: var(--font-geist);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.lb-career-process-list strong {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.lb-career-process-list span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lb-career-plan-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lb-career-plan-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  color: var(--primary);
+  background: var(--secondary);
+  border-radius: 12px;
+}
+
+.lb-career-plan-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lb-career-plan-list {
+  display: grid;
+  gap: 9px;
+  margin: 17px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-career-action {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px;
+  color: var(--foreground);
+  text-align: left;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lb-career-action:hover,
+.lb-career-action.is-complete {
+  background: color-mix(in srgb, var(--secondary) 55%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+
+.lb-career-action-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  color: var(--primary-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.lb-career-action.is-complete .lb-career-action-check {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.lb-career-action-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lb-career-action-copy strong,
+.lb-career-action-copy small {
+  display: block;
+}
+
+.lb-career-action-copy strong {
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.lb-career-action-copy small {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-career-plan-note,
+.lb-career-plan-progress {
+  margin: 13px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-career-plan-progress {
+  font-weight: 650;
+}
+
+@media (max-width: 760px) {
+  .lb-grade-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lb-career-process,
+  .lb-career-plan {
+    padding: 16px;
+  }
+
+  .lb-career-process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2100,5 +2342,734 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.lb-auth-page {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 40px 20px;
+  background: var(--background);
+}
+
+.lb-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.lb-auth-card,
+.lb-account-card,
+.lb-upload-panel,
+.lb-document-card,
+.lb-personalized-card,
+.lb-career-save-panel,
+.lb-account-gate {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.lb-auth-card {
+  width: min(100%, 470px);
+  padding: clamp(22px, 5vw, 36px);
+  box-shadow: 0 14px 42px color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.lb-auth-card h1 {
+  margin: 9px 0 8px;
+  color: var(--foreground);
+  font-size: clamp(25px, 4vw, 31px);
+  font-weight: 690;
+  letter-spacing: -1.1px;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.lb-auth-description,
+.lb-account-gate p:last-child {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.lb-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 24px;
+}
+
+.lb-form-input {
+  min-height: 43px;
+  padding: 9px 12px;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.lb-form-input:focus-visible {
+  border-color: var(--ring);
+  outline: 2px solid color-mix(in srgb, var(--ring) 30%, transparent);
+  outline-offset: 1px;
+}
+
+.lb-form-input[type="file"] {
+  min-height: 47px;
+  padding: 7px;
+  font-size: 12px;
+}
+
+.lb-field-optional {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 450;
+}
+
+.lb-auth-submit {
+  min-height: 45px;
+  width: 100%;
+}
+
+.lb-auth-switch {
+  margin: 20px 0 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-align: center;
+}
+
+.lb-auth-switch a,
+.lb-inline-link {
+  color: var(--primary);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lb-auth-privacy,
+.lb-account-privacy {
+  margin: 18px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-auth-home-link {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.lb-topbar-account {
+  max-width: 140px;
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-topbar-cta {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 13px;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.lb-account-page {
+  min-height: 100svh;
+  background: var(--background);
+}
+
+.lb-account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px clamp(20px, 5vw, 64px);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.lb-account-content {
+  display: flex;
+  width: min(100%, 1120px);
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 auto;
+  padding: 40px 28px 52px;
+}
+
+.lb-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 16px;
+}
+
+.lb-account-card {
+  padding: 21px;
+}
+
+.lb-account-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb-account-card-heading h2,
+.lb-account-card .lb-section-heading h2 {
+  margin: 5px 0 0;
+  color: var(--foreground);
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.45px;
+}
+
+.lb-account-details {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.lb-account-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lb-account-details dt {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.lb-account-details dd {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lb-profile-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lb-profile-form [data-slot="field-group"] {
+  width: 100%;
+}
+
+.lb-saved-counts {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0 20px;
+}
+
+.lb-saved-counts > div {
+  display: flex;
+  min-width: 100px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.lb-saved-counts strong {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.lb-saved-counts span {
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.lb-account-action-link,
+.lb-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 680;
+  text-decoration: none;
+}
+
+.lb-account-action-link svg,
+.lb-download-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.lb-account-career {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lb-saved-plan-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.lb-saved-plan-level {
+  display: grid;
+  min-width: 48px;
+  min-height: 40px;
+  place-items: center;
+  color: var(--primary);
+  background: var(--secondary);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.lb-saved-plan-summary strong {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.lb-saved-plan-summary p {
+  margin: 5px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.lb-empty-state {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.lb-empty-compact {
+  padding: 10px;
+  border: 0;
+}
+
+.lb-study-page {
+  gap: 24px;
+}
+
+.lb-upload-panel {
+  padding: 21px;
+}
+
+.lb-upload-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lb-upload-heading h2,
+.lb-personalized-copy h2,
+.lb-career-save-panel h2,
+.lb-account-gate h2 {
+  margin: 5px 0 0;
+  color: var(--foreground);
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.45px;
+  line-height: 1.3;
+}
+
+.lb-upload-heading p:last-child,
+.lb-personalized-copy > p:last-child,
+.lb-career-save-panel > div > p:last-child {
+  margin: 6px 0 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.lb-upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 19px;
+}
+
+.lb-upload-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lb-upload-fields > [data-slot="field"] {
+  min-width: 0;
+}
+
+.lb-upload-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.lb-upload-actions > span {
+  max-width: 60%;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-form-status {
+  margin: 0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lb-library-count {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.lb-document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.lb-document-card {
+  padding: 18px;
+}
+
+.lb-document-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lb-document-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  color: var(--primary);
+  background: var(--secondary);
+  border-radius: 11px;
+}
+
+.lb-document-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.lb-document-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.lb-document-title h3 {
+  margin: 5px 0 4px;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 680;
+  overflow-wrap: anywhere;
+}
+
+.lb-document-title > p:last-child {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.lb-document-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lb-download-link {
+  min-height: 36px;
+  padding-inline: 8px;
+  font-size: 10px;
+}
+
+.lb-material-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.lb-material-actions button {
+  min-height: 37px;
+  font-size: 10px;
+}
+
+.lb-material-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lb-material-card {
+  padding: 14px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.lb-material-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lb-material-card-heading strong {
+  color: var(--foreground);
+  font-size: 12px;
+}
+
+.lb-material-card-heading span {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+}
+
+.lb-material-content {
+  margin-top: 10px;
+  color: var(--foreground);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.lb-account-gate {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+}
+
+.lb-account-gate > div:nth-child(2) {
+  flex: 1;
+}
+
+.lb-account-gate-actions,
+.lb-career-save-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb-gate-cta {
+  white-space: nowrap;
+}
+
+.lb-personalized-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 20px;
+}
+
+.lb-personalized-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  color: var(--primary);
+  background: var(--secondary);
+  border-radius: 12px;
+}
+
+.lb-personalized-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.lb-personalized-copy {
+  flex: 1;
+}
+
+.lb-personalized-copy h2 {
+  font-size: 15px;
+}
+
+.lb-personalized-copy > p:last-child {
+  font-size: 11px;
+}
+
+.lb-career-save-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 21px;
+  background: color-mix(in srgb, var(--secondary) 56%, var(--card));
+}
+
+.lb-career-save-panel > div {
+  flex: 1;
+  min-width: 230px;
+}
+
+.lb-career-save-panel > .lb-form-status,
+.lb-career-save-panel > .lb-validation-message {
+  flex-basis: 100%;
+}
+
+.lb-career-save-panel h2 {
+  font-size: 16px;
+}
+
+.lb-career-save-links {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .lb-account-header {
+    padding-inline: 17px;
+  }
+
+  .lb-account-content {
+    padding: 27px 16px 38px;
+  }
+
+  .lb-account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-account-content > .lb-page-heading {
+    align-items: flex-start;
+  }
+
+  .lb-account-content > .lb-page-heading > button {
+    min-height: 35px;
+    padding-inline: 9px;
+    font-size: 10px;
+  }
+
+  .lb-upload-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-upload-panel,
+  .lb-document-card {
+    padding: 15px;
+  }
+
+  .lb-upload-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .lb-upload-actions > span {
+    max-width: 100%;
+  }
+
+  .lb-document-heading {
+    flex-wrap: wrap;
+  }
+
+  .lb-document-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .lb-account-gate,
+  .lb-personalized-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .lb-account-gate-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .lb-career-save-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .lb-career-save-panel > div {
+    min-width: 0;
+  }
+
+  .lb-mobile-account-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .lb-mobile-account-link {
+    display: block;
+    padding: 12px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .lb-topbar-profile {
+    gap: 8px;
+  }
+
+  .lb-topbar-account {
+    max-width: 85px;
+    font-size: 10px;
+  }
+
+  .lb-topbar-cta {
+    min-height: 32px;
+    padding-inline: 9px;
+    font-size: 10px;
   }
 }

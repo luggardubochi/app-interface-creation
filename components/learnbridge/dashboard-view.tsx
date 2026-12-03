@@ -14,18 +14,19 @@ import { Button } from "@/components/ui/button"
 type DashboardViewProps = {
   onStartLearning: () => void
   onExploreCareers: () => void
+  onExploreSyllabus: () => void
 }
 
-export function DashboardView({ onStartLearning, onExploreCareers }: DashboardViewProps) {
+export function DashboardView({ onStartLearning, onExploreCareers, onExploreSyllabus }: DashboardViewProps) {
   return (
     <div className="lb-page lb-dashboard">
       <header className="lb-page-heading">
         <div>
           <p className="lb-eyebrow">YOUR NEXT STEP STARTS HERE</p>
-          <h1>Good morning, Tomi<span className="lb-greeting-dot">.</span></h1>
-          <p className="lb-page-intro">A little practice today can open up a lot of possibilities.</p>
+          <h1>Start with what interests you<span className="lb-greeting-dot">.</span></h1>
+          <p className="lb-page-intro">Build confidence in school and explore what you might want to do next.</p>
         </div>
-        <span className="lb-demo-pill"><span /> Sample learner</span>
+        <span className="lb-demo-pill"><span /> JSS1 through SS3</span>
       </header>
 
       <section className="lb-hero" aria-labelledby="hero-title">
@@ -35,7 +36,7 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
           <p>Build confidence in what you are learning now, then explore where your interests could take you.</p>
           <div className="lb-hero-actions">
             <Button type="button" variant="secondary" className="lb-hero-button" onClick={onStartLearning}>
-              Start a maths check <ArrowRight data-icon="inline-end" aria-hidden="true" />
+              Start a learning check <ArrowRight data-icon="inline-end" aria-hidden="true" />
             </Button>
             <button className="lb-hero-text-button" type="button" onClick={onExploreCareers}>
               Explore careers <ArrowUpRight aria-hidden="true" />
@@ -73,10 +74,10 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
               <span className="lb-path-icon"><BookOpen aria-hidden="true" /></span>
               <span className="lb-path-label">LEARNING SUPPORT</span>
             </div>
-            <h3>Make maths feel more manageable.</h3>
-            <p>Try five short questions in fractions, algebra or percentages. Get clear explanations and a small next-step plan.</p>
+            <h3>Make school subjects feel more manageable.</h3>
+            <p>Practise maths, English, science, social studies and more. Choose a class from JSS1 through SS3 and get clear explanations.</p>
             <div className="lb-path-bottom">
-              <span><Target aria-hidden="true" /> JSS1–JSS3 · Mathematics</span>
+              <span><Target aria-hidden="true" /> JSS1–SS3 · Multiple subjects</span>
               <Button type="button" variant="outline" className="lb-path-button" onClick={onStartLearning}>
                 Choose a topic <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </Button>
@@ -100,7 +101,19 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
         </div>
       </section>
 
-      <section className="lb-lower-grid" aria-label="About your demo learning space">
+      <section className="lb-personalized-card" aria-labelledby="personalized-learning-title">
+        <span className="lb-personalized-icon"><BookOpen aria-hidden="true" /></span>
+        <div className="lb-personalized-copy">
+          <p className="lb-eyebrow">PERSONALIZED LEARNING</p>
+          <h2 id="personalized-learning-title">Bring your school syllabus.</h2>
+          <p>Upload a curriculum to make revision notes and practice questions from the topics your class is studying.</p>
+        </div>
+        <Button type="button" variant="outline" className="lb-path-button" onClick={onExploreSyllabus}>
+          Add syllabus <ArrowRight data-icon="inline-end" aria-hidden="true" />
+        </Button>
+      </section>
+
+      <section className="lb-lower-grid" aria-label="About your learning space">
         <article className="lb-week-card">
           <div className="lb-week-heading">
             <div>
@@ -110,7 +123,7 @@ export function DashboardView({ onStartLearning, onExploreCareers }: DashboardVi
             <span className="lb-week-mark"><Check aria-hidden="true" /></span>
           </div>
           <p>Try one topic, notice what feels clear, and ask for help wherever you get stuck. You do not need to know everything today.</p>
-          <div className="lb-demo-status"><span className="lb-demo-status-dot" /> Demo activity only <span>·</span> No scores are stored</div>
+          <div className="lb-demo-status"><span className="lb-demo-status-dot" /> Practice and reflection <span>·</span> Save plans with an account</div>
         </article>
         <aside className="lb-support-card">
           <div className="lb-support-icon"><Sparkles aria-hidden="true" /></div>
